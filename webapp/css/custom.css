@@ -1,0 +1,47 @@
+.loginPage {
+    background: linear-gradient(135deg, #0a6ed1, #4fd1c5);
+}
+
+.loginContainer {
+    height: 100%;
+}
+
+.loginCard {
+    width: 22rem;
+    padding: 2rem;
+    border-radius: 1.5rem;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    gap: 1rem;
+}
+
+.loginTitle {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+}
+
+.loginSubTitle {
+    font-size: 0.9rem;
+    color: #e0f2fe;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.loginInput input {
+    border-radius: 0.75rem;
+    padding: 0.6rem;
+}
+
+.loginButton {
+    margin-top: 1rem;
+    border-radius: 0.75rem;
+}
+
+.loginLink {
+    margin-top: 0.5rem;
+    text-align: center;
+    color: #e0f2fe;
+}
