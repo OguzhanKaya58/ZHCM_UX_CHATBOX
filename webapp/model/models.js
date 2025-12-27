@@ -13,6 +13,8 @@ sap.ui.define([
 		},
 
 		requestModel: function () {
+			const basePath = jQuery.sap.getModulePath("zhcm.ux.chatbox.images");
+			const planeUrl = `${basePath}/plane.png`;
 			var oModel = new JSONModel({
 				busy: false,
 				overTimeStatusLegend: [{
@@ -20,7 +22,8 @@ sap.ui.define([
 					"Icon": "sap-icon://write-new",
 					"Color": "#6c757d",
 					"Text": "STATUS_NEW"
-				}]
+				}],
+				planeUrl: planeUrl
 			});
 
 			oModel.setDefaultBindingMode("TwoWay");

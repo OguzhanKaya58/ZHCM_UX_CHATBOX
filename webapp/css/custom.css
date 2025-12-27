@@ -1,47 +1,941 @@
 .loginPage {
-    background: linear-gradient(135deg, #0a6ed1, #4fd1c5);
+  background: linear-gradient(135deg, #0a6ed1, #4fd1c5);
 }
 
 .loginContainer {
-    height: 100%;
+  height: 100%;
 }
 
 .loginCard {
-    width: 22rem;
-    padding: 2rem;
-    border-radius: 1.5rem;
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
-    gap: 1rem;
+  width: 22rem;
+  padding: 2rem;
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  gap: 1rem;
 }
 
 .loginTitle {
-    font-size: 1.8rem;
-    font-weight: bold;
-    color: white;
-    text-align: center;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: white;
+  text-align: center;
 }
 
 .loginSubTitle {
-    font-size: 0.9rem;
-    color: #e0f2fe;
-    text-align: center;
-    margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: #e0f2fe;
+  text-align: center;
+  margin-bottom: 1rem;
 }
 
 .loginInput input {
-    border-radius: 0.75rem;
-    padding: 0.6rem;
+  border-radius: 0.75rem;
+  padding: 0.6rem;
 }
 
 .loginButton {
-    margin-top: 1rem;
-    border-radius: 0.75rem;
+  margin-top: 1rem;
+  border-radius: 0.75rem;
 }
 
 .loginLink {
-    margin-top: 0.5rem;
-    text-align: center;
-    color: #e0f2fe;
+  margin-top: 0.5rem;
+  text-align: center;
+  color: #e0f2fe;
+}
+
+/* Kartı gerçekten büyüt: width/padding ile */
+.loginCard {
+  position: relative;
+  overflow: hidden; /* shimmer taşmasın */
+  border-radius: 18px;
+
+  /* BURASI kartı büyütür (içindekilere dokunmaz) */
+  width: 520px; /* istediğin gibi arttır/azalt */
+  padding: 28px; /* kart iç boşluğu */
+  min-height: 420px; /* kartı daha “dolgun” yapar */
+
+  /* Şık gölge */
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+  transition: box-shadow 300ms ease, transform 300ms ease, filter 300ms ease;
+}
+
+/* Hover: daha yavaş “nefes alma” (çok küçük ölçek) */
+.loginCard:hover {
+  animation: breathe 7.5s ease-in-out infinite; /* süre uzadı */
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+  filter: brightness(1.02) saturate(1.03);
+}
+
+@keyframes breathe {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  } /* scale yok, içerik bozulmaz */
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Shimmer katmanı (çok hafif, yazıları öldürmez) */
+.loginCard::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+
+  opacity: 0;
+
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0.16) 48%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0.16) 52%,
+    rgba(255, 255, 255, 0) 60%
+  );
+
+  transform: translateX(-70%);
+}
+
+/* JS bir kere runShimmer ekleyecek: 1 kez ak */
+.loginCard.runShimmer::before {
+  opacity: 1;
+  animation: shimmerMove 1.15s ease-out 1;
+}
+
+@keyframes shimmerMove {
+  0% {
+    transform: translateX(-70%);
+  }
+  100% {
+    transform: translateX(70%);
+  }
+}
+
+/* shimmerDone olunca bir daha hiç çalışmasın */
+.loginCard.shimmerDone::before {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+/* Motion hassasiyeti */
+@media (prefers-reduced-motion: reduce) {
+  .loginCard:hover {
+    animation: none !important;
+    transform: none !important;
+  }
+  .loginCard::before {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+/* Inputlar arası mesafe (kesin çözüm) */
+.loginInput {
+  width: 92%;
+  margin-bottom: 14px; /* arayı aç */
+}
+
+/* Son inputtan sonra ekstra boşluk istemezsen */
+.loginInput:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Daha “standart / canlı” input görünümü */
+.loginInput .sapMInputBaseContentWrapper {
+  border-radius: 999px !important;
+  overflow: hidden;
+
+  min-height: 52px;
+  padding: 0 6px;
+
+  /* Soluk değil: daha açık beyaz */
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: border-color 160ms ease, box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+/* İç input yazısı normal dursun */
+.loginInput input {
+  height: 52px !important;
+  line-height: 52px !important;
+  padding: 0 16px !important;
+  outline: none !important;
+  box-shadow: none !important;
+
+  color: #111 !important; /* standart koyu yazı */
+}
+
+/* Placeholder da okunur olsun */
+.loginInput input::placeholder {
+  color: rgba(17, 17, 17, 0.55) !important;
+}
+
+/* Hover/focus: soluk değil, net */
+.loginInput:hover .sapMInputBaseContentWrapper {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+}
+
+.loginInput .sapMInputBaseContentWrapper:focus-within {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(10, 110, 209, 0.25),
+    0 12px 26px rgba(0, 0, 0, 0.14);
+  border-color: rgba(10, 110, 209, 0.55) !important;
+}
+
+/* Dotted/yanıp sönme kapalı kalsın */
+.loginInput *:focus {
+  outline: none !important;
+}
+
+/* Buton en sağda dursun diye satırı input genişliğiyle hizala (opsiyonel) */
+.sapMFlexBox > .loginButton {
+  /* gerekmez, HBox justifyContent End zaten sağa alır */
+}
+
+/* Butonu büyüt, köşeli kalsın */
+.loginButton {
+  margin-top: 10px;
+
+  /* daha büyük */
+  height: 46px;
+  min-width: 160px;
+  padding: 0 18px;
+
+  /* köşeli kalsın */
+  border-radius: 4px !important;
+
+  font-weight: 700;
+}
+
+/* UI5 butonun iç yapısına da radius zorla */
+.loginButton .sapMBtnInner {
+  border-radius: 4px !important;
+  height: 46px;
+  line-height: 46px;
+}
+
+/* Sadece loginButton yazısını tam ortala */
+.loginButton .sapMBtnInner {
+  display: flex;
+  align-items: center; /* dikey */
+  justify-content: center; /* yatay */
+}
+
+.loginButton .sapMBtnContent {
+  line-height: 1 !important;
+}
+
+/* Kartı sadece uzat */
+.loginCard {
+  min-height: 540px; /* uzadı (istersen 560/600 yap) */
+}
+
+.loginTopRow {
+  width: 92%;
+  margin-bottom: 8px;
+}
+
+.snowIcon {
+  width: 120px; /* büyüttüm */
+  height: 120px;
+  margin-right: 12px;
+}
+
+.snowText {
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 2.5rem; /* büyüttüm */
+  font-style: italic;
+  letter-spacing: 0.4px;
+}
+
+/* Görsel hover efekti: hafif büyü + parıltı + rotate */
+.snowIcon {
+  cursor: pointer;
+  transition: transform 220ms ease, filter 220ms ease, opacity 220ms ease;
+  will-change: transform, filter;
+}
+
+.snowIcon:hover {
+  transform: scale(1.12) rotate(8deg);
+  filter: drop-shadow(0 10px 18px rgba(255, 255, 255, 0.35))
+    drop-shadow(0 8px 18px rgba(10, 110, 209, 0.35));
+  opacity: 0.98;
+}
+
+/* Hover sırasında ufak “pulse” (nefes) */
+.snowIcon:hover {
+  animation: snowPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes snowPulse {
+  0% {
+    transform: scale(1.12) rotate(8deg);
+  }
+  50% {
+    transform: scale(1.18) rotate(-6deg);
+  }
+  100% {
+    transform: scale(1.12) rotate(8deg);
+  }
+}
+
+/* Motion hassasiyeti olanlar için animasyonu kapat */
+@media (prefers-reduced-motion: reduce) {
+  .snowIcon:hover {
+    animation: none !important;
+    transform: scale(1.06) !important;
+  }
+}
+
+/* ===== Daha belirgin kart hover efekti (EZİCİ) ===== */
+
+/* Kartın kenarında premium glow + daha güçlü gölge */
+.loginCard:hover {
+  animation: none !important; /* eski breathe'i ez */
+  transform: translateY(-10px) scale(1.01) !important;
+  filter: brightness(1.06) saturate(1.12) contrast(1.03) !important;
+
+  box-shadow: 0 40px 110px rgba(0, 0, 0, 0.4), 0 18px 45px rgba(0, 0, 0, 0.26),
+    0 0 0 2px rgba(255, 255, 255, 0.18), 0 0 45px rgba(255, 255, 255, 0.14),
+    0 0 75px rgba(79, 209, 197, 0.22) !important;
+}
+
+/* Hover’da kenar parlaması: ince bir ışık halkası */
+.loginCard::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 14px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease !important;
+
+  /* parlayan border */
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 0 30px rgba(255, 255, 255, 0.14), 0 0 60px rgba(10, 110, 209, 0.18);
+}
+
+.loginCard:hover::after {
+  opacity: 1 !important;
+}
+
+/* Hover sırasında hafif “shine sweep” (1 kere akar) */
+.loginCard:hover::before {
+  opacity: 1 !important;
+  animation: shimmerMove 0.9s ease-out 1 !important;
+}
+
+/* === Link: typing İPTAL + border/underline/outline temiz + hover yükselme === */
+
+/* === LOGIN LINK (Mode Switch) - TEK VE TEMİZ === */
+
+/* typing class'ı kalmışsa da etkisiz olsun */
+.typingLink {
+  animation: none !important;
+  border-right: none !important;
+}
+
+/* Link container */
+.loginLink {
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+
+  padding: 6px 10px !important;
+  border-radius: 10px !important;
+
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+
+  transition: transform 180ms ease, filter 180ms ease, opacity 180ms ease !important;
+}
+
+/* UI5 anchor: HER ZAMAN BEYAZ + underline/outline yok */
+.loginLink a {
+  color: #ffffff !important;
+  text-decoration: none !important;
+
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+
+  /* Bozulmayı engelle: tek satır + taşarsa ... */
+  display: inline-block !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 340px; /* kartına göre gerekirse arttır */
+
+  text-shadow: 0 10px 22px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* Focus/active çerçevesi tamamen kapalı */
+.loginLink a:focus,
+.loginLink a:active,
+.loginLink:focus,
+.loginLink:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Hover: sadece yükselme + hafif glow (renk değişmez) */
+.loginLink:hover {
+  transform: translateY(-2px) !important;
+  filter: drop-shadow(0 10px 18px rgba(255, 255, 255, 0.2))
+    drop-shadow(0 10px 20px rgba(10, 110, 209, 0.26)) !important;
+}
+
+/* === ŞIK LOGIN BUTTON (köşeli) + BASINCA BORDER/FOCUS YOK === */
+.loginButton {
+  min-width: 170px !important;
+  height: 46px !important;
+}
+
+.loginButton .sapMBtnInner {
+  height: 46px !important;
+  line-height: 46px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(245, 250, 255, 0.92)
+  ) !important;
+
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease !important;
+
+  /* ÖNEMLİ: UI5 focus ring / dotted çizgi engelle */
+  outline: none !important;
+}
+
+.loginButton .sapMBtnContent {
+  font-weight: 800 !important;
+  letter-spacing: 0.3px !important;
+  color: #0a6ed1 !important;
+  line-height: 1 !important;
+}
+
+/* Hover */
+.loginButton:hover .sapMBtnInner {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  filter: brightness(1.02) saturate(1.05) !important;
+}
+
+/* Active (basma) */
+.loginButton:active .sapMBtnInner {
+  transform: translateY(0px) scale(0.99) !important;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Focus/Pressed durumlarında çıkan iç dotted/border'ı TAM KAPAT */
+.loginButton .sapMBtnInner:focus,
+.loginButton:focus .sapMBtnInner,
+.loginButton .sapMBtnInner.sapMFocus,
+.loginButton .sapMBtnInner.sapMBtnFocus,
+.loginButton .sapMBtnInner.sapMBtnInnerFocus {
+  outline: none !important;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Bazı temalarda focus "after" pseudo ile geliyor — onu da sustur */
+.loginButton .sapMBtnInner::after {
+  border: none !important;
+  outline: none !important;
+}
+/* Dialog stil */
+.customBusyDialog .sapMDialogSection {
+  background: white;
+  border-radius: 12px;
+  padding: 12px 24px;
+}
+
+/* Uçak animasyon container */
+.plane-container {
+  width: 100%;
+  height: 40px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Uçak animasyonu */
+.plane {
+  position: fixed;
+  height: 30px;
+  left: 0px;
+  animation: planeMove 2s linear infinite;
+}
+
+/* Sola doğru uçuş */
+@keyframes planeMove {
+  0% {
+    left: 100%;
+  }
+  100% {
+    left: -100px;
+  }
+}
+
+/* Yazı */
+.busyText {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #3f4a5b;
+  text-align: start;
+}
+
+/* PAGE */
+.chatPage {
+  background: linear-gradient(135deg, #6f7bd9, #7b5fc7);
+}
+
+/* HEADER */
+.chatHeader {
+  padding: 1rem;
+  background: linear-gradient(135deg, #6f7bd9, #7b5fc7);
+  border-radius: 1.5rem 1.5rem 0 0;
+}
+
+.chatHeaderAvatar {
+  margin-right: 0.75rem;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.chatHeaderTitle {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: white;
+}
+
+.chatHeaderSub {
+  font-size: 0.85rem;
+  color: #e0e0ff;
+}
+
+/* SCROLL */
+.chatScroll {
+  background: white;
+  border-radius: 1.5rem;
+  margin: 0.5rem;
+}
+
+/* LIST */
+.chatList {
+  padding: 1rem;
+}
+
+/* MESSAGE ITEM */
+.chatItem {
+  margin-bottom: 1.2rem;
+}
+
+/* SENDER */
+.chatSender {
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+
+.chatTime {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.chatTime2 {
+  font-size: 0.75rem;
+  color: #ffffff;
+}
+
+.textColor {
+  color: #ffffff;
+}
+
+/* AVATAR */
+.chatAvatar {
+  margin: 0 0.5rem;
+}
+
+/* ================= CHAT BUBBLES ================= */
+
+.chatBubble {
+  max-width: 70%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 1.4rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  word-break: break-word;
+  animation: bubbleIn 0.25s ease-out;
+}
+
+/* SOL (Diğer Kullanıcı) */
+.chatBubbleOther {
+  background: #ffffff;
+  color: #333;
+  border-top-left-radius: 0.35rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* SAĞ (Ben) */
+.chatBubbleMe {
+  background: linear-gradient(135deg, #6a6eea, #8a5adf);
+  color: #ffffff;
+  border-top-right-radius: 0.35rem;
+  box-shadow: 0 6px 16px rgba(106, 110, 234, 0.35);
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes bubbleIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* INPUT BAR */
+.chatInputBar {
+  padding: 0.75rem;
+  background: white;
+  border-radius: 0 0 1.5rem 1.5rem;
+}
+
+.chatInput input {
+  border-radius: 2rem;
+}
+
+/* Genel boş sayfa arka plan */
+.emptyDetailPage {
+  background: linear-gradient(135deg, #e8f0ff, #ffffff);
+}
+
+/* İçerik ortalama */
+.emptyContent {
+  height: 100%;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* İkon */
+.emptyIcon {
+  font-size: 6rem;
+  color: #c00000;
+  /* THY kırmızı */
+  margin-bottom: 1.5rem;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Başlık */
+.emptyTitle {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #002060;
+  /* THY lacivert */
+  margin-bottom: 0.5rem;
+}
+
+/* Alt yazı */
+.emptySubtitle {
+  font-size: 1.2rem;
+  color: #555;
+  max-width: 400px;
+}
+
+.listWrapper {
+  flex: 0 0 75%; /* Başlangıçta %60 */
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  background-color: #f4f6f9;
+  transition: flex 0.3s;
+  overflow-y: auto;
+  transition: height 0.3s;
+}
+
+.customVBox {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.listWrapper2 {
+  flex: 0 0 95%;
+  /* Başlangıçta %60 */
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  background-color: #f4f6f9;
+  transition: flex 0.3s;
+  overflow-y: auto;
+  transition: height 0.3s;
+}
+
+/* === genderComboBox: daha büyük + üst boşluk/kayma YOK (force) === */
+.genderComboBox.sapMSlt,
+.genderComboBox.sapMSlt .sapMSlt,
+.genderComboBox.sapMSlt .sapMSltInner,
+.genderComboBox.sapMSlt .sapMSltLabel,
+.genderComboBox.sapMSlt .sapMSltArrow {
+  height: 74px !important;
+  min-height: 74px !important;
+}
+
+/* Select ana yüzey: flex ile dikey ortala (üst bant/boşluk gider) */
+.genderComboBox.sapMSlt .sapMSlt {
+  display: flex !important;
+  align-items: center !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+}
+
+/* Label: tam ortalı + padding */
+.genderComboBox.sapMSlt .sapMSltLabel {
+  line-height: 74px !important;
+  padding: 0 56px 0 18px !important;
+  margin: 0 !important;
+
+  display: flex !important;
+  align-items: center !important;
+
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Ok alanı: ortalı */
+.genderComboBox.sapMSlt .sapMSltArrow {
+  width: 56px !important;
+  line-height: 74px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Pressed (mavi şerit geliyorsa) onu da bastır */
+.genderComboBox.sapMSlt .sapMSltPressed {
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Dotted/focus çizgilerini komple kapat */
+.genderComboBox.sapMSlt *:focus,
+.genderComboBox.sapMSlt:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* === genderComboBox: label alanını KIRMIZI alan gibi daralt === */
+.genderComboBox.sapMSlt {
+  width: 50% !important;
+  height: 10%;
+  display: block !important;
+}
+
+.genderComboBox.sapMSlt .sapMSlt {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Ok alanı sabit */
+.genderComboBox.sapMSlt .sapMSltArrow {
+  flex: 0 0 56px !important;
+}
+
+/* Label alanı: kırmızı alan gibi dar (değeri değiştir) */
+.genderComboBox.sapMSlt .sapMSltLabel {
+  flex: 0 0 320px !important; /* <-- KIRMIZI alan genişliği */
+  max-width: 320px !important;
+  width: 320px !important;
+
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* === genderComboBox yüksekliği yarıya indir === */
+.genderComboBox.sapMSlt .sapMSlt,
+.genderComboBox.sapMSlt .sapMSltLabel,
+.genderComboBox.sapMSlt .sapMSltArrow {
+  height: 34px !important;
+  min-height: 34px !important;
+}
+
+.genderComboBox.sapMSlt .sapMSltLabel {
+  line-height: 34px !important;
+  padding-left: 14px !important;
+  padding-right: 40px !important;
+}
+
+.genderComboBox.sapMSlt .sapMSltArrow {
+  width: 40px !important;
+  line-height: 34px !important;
+}
+
+/* === genderComboBox: GERÇEKTEN KÜÇÜLT (force) === */
+.genderComboBox.sapMSlt,
+.genderComboBox.sapMSlt .sapMSlt,
+.genderComboBox.sapMSlt .sapMSltInner,
+.genderComboBox.sapMSlt .sapMSltLabel,
+.genderComboBox.sapMSlt .sapMSltArrow {
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+}
+
+/* İç boşlukları temizle (yüksekliği büyüten bunlar) */
+.genderComboBox.sapMSlt .sapMSltInner {
+  padding: 0 !important;
+}
+
+.genderComboBox.sapMSlt .sapMSltLabel {
+  line-height: 34px !important;
+  padding: 0 40px 0 12px !important; /* sağ=ok alanı */
+  margin: 0 !important;
+}
+
+/* Ok alanı */
+.genderComboBox.sapMSlt .sapMSltArrow {
+  width: 40px !important;
+  line-height: 34px !important;
+  padding: 0 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.titleRow {
+  position: relative;
+}
+
+.titleRow .sapMFlexItem {
+  min-width: 0;
+}
+.titleRow .sapMTextArea {
+  width: 100%;
+}
+
+.titleRow .emojiBtnTitle {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 10000;
+  min-width: 2rem;
+  padding: 0;
+}
+
+.titleRow .sapMTextArea .sapMInputBaseInner {
+  padding-right: 2.5rem;
+}
+
+/* === TextArea (surveyInput) -> loginButton style smooth === */
+
+/* Dış wrapper */
+.surveyInput .sapMInputBaseContentWrapper {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96),
+    rgba(245, 250, 255, 0.92)
+  ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+
+  transition: box-shadow 160ms ease, filter 160ms ease, border-color 160ms ease !important;
+}
+
+/* İç textarea */
+.surveyInput textarea {
+  padding: 12px 14px !important;
+  color: #111 !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+
+  resize: none; /* istersen kaldır */
+}
+
+/* Placeholder */
+.surveyInput textarea::placeholder {
+  color: rgba(17, 17, 17, 0.55) !important;
+  font-weight: 600 !important;
+}
+
+/* Hover: yükselme yok, sadece hafif güçlenmiş shadow */
+.surveyInput:hover .sapMInputBaseContentWrapper {
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  filter: brightness(1.02) saturate(1.03) !important;
+}
+
+/* Focus: dotted yok, şık glow */
+.surveyInput .sapMInputBaseContentWrapper:focus-within {
+  outline: none !important;
+  border-color: rgba(10, 110, 209, 0.55) !important;
+  box-shadow: 0 0 0 3px rgba(10, 110, 209, 0.2), 0 16px 34px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+/* UI5 dotted/outline temizliği */
+.surveyInput *:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+html,
+body,
+.sapUiBody {
+  height: 100%;
+}
+
+.cardContainer {
+  height: 100%;
+}
+
+.chatHeader {
+  padding: 0.5rem;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.chatList {
+  overflow-y: auto;
+}
+
+.titleRow {
+  border-top: 1px solid #e5e5e5;
+  padding: 0.5rem;
+  margin: 0;
 }

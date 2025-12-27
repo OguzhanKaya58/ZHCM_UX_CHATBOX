@@ -12,7 +12,7 @@
         "resources": "resources.json",
         "dataSources": {
             "mainService": {
-                "uri": "/sap/opu/odata/sap/ZHCM_UX_CHATBOX_SRV/",
+                "uri": "/sap/opu/odata/sap/ZCHAT_UX_TEAM3_SRV/",
                 "type": "OData",
                 "settings": {
                     "odataVersion": "2.0",
@@ -129,6 +129,13 @@
                         "login"
                     ]
                 },
+                 {
+                    "pattern": "chat/{Usrtx}",
+                    "name": "chat",
+                    "target": [
+                        "chat"
+                    ]
+                },
                 {
                     "pattern": "error/page",
                     "name": "errorpage",
@@ -142,6 +149,12 @@
                     "viewName": "login",
                     "title": "{i18n>LOGIN_VIEW_TITLE}",
                     "viewId": "login",
+                    "viewLevel": 1
+                },
+                 "chat": {
+                    "viewName": "chat",
+                    "title": "{i18n>CHAT_VIEW_TITLE}",
+                    "viewId": "chat",
                     "viewLevel": 1
                 },
                 "objectNotFound": {

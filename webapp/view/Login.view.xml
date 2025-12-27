@@ -1,54 +1,114 @@
-<mvc:View controllerName="zhcm.ux.chatbox.controller.Login" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:f="sap.f"
-	xmlns:fb="sap.ui.comp.filterbar" xmlns:cd="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns:core="sap.ui.core"
-	xmlns:commons="sap.ui.commons">
-	<Page showHeader="false" class="loginPage">
-        <VBox class="loginContainer" justifyContent="Center" alignItems="Center">
-
-            <!-- Kart -->
+<mvc:View
+    controllerName="zhcm.ux.chatbox.controller.Login"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:cd="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    xmlns:core="sap.ui.core"
+    xmlns:commons="sap.ui.commons"
+>
+    <Page
+        showHeader="false"
+        class="loginPage"
+    >
+        <VBox
+            class="loginContainer"
+            justifyContent="Center"
+            alignItems="Center"
+        >
             <VBox class="loginCard">
+                <!-- Header: snow icon + snow yazısı -->
+                <HBox
+                    class="loginTopRow"
+                    alignItems="Center"
+                    justifyContent="Center"
+                    width="90%"
+                >
+                    <Image
+                        src="/images/snow.png"
+                        class="snowIcon"
+                        decorative="true"
+                    />
+                    <Text
+                        text="SNOW"
+                        class="snowText"
+                    />
+                </HBox>
 
-                <Text text="Hoş Geldiniz" class="loginTitle"/>
                 <Text
-                    text="{= ${login>/isRegister} ? 'Hesap Oluştur' : 'Giriş Yap' }"
-                    class="loginSubTitle"/>
+                    text="Hoş Geldiniz"
+                    class="loginTitle sapUiSmallMarginBottom sapUiSmallMarginTop"
+                />
 
-                <!-- Nickname -->
                 <Input
-                    value="{login>/nickname}"
+                    value="{login>/user/Usrtx}"
                     placeholder="Nickname"
-                    class="loginInput"/>
+                    class="loginInput sapUiSmallMarginBottom"
+                />
 
-                <!-- Şifre -->
                 <Input
-                    value="{login>/password}"
+                    value="{login>/user/Passw}"
                     type="Password"
                     placeholder="Şifre"
-                    class="loginInput"/>
+                    class="loginInput sapUiSmallMarginBottom"
+                />
 
-                <!-- Şifre Tekrar (Register) -->
                 <Input
                     value="{login>/passwordRepeat}"
                     type="Password"
                     placeholder="Şifre Tekrar"
                     visible="{login>/isRegister}"
-                    class="loginInput"/>
+                    class="loginInput sapUiSmallMarginBottom"
+                />
 
-                <!-- Aksiyon -->
-                <Button
-                    text="{= ${login>/isRegister} ? 'Kayıt Ol' : 'Giriş Yap' }"
-                    press=".onSubmit"
-                    class="loginButton"/>
+                <!-- Cinsiyet (Register) -->
+                <Select
+                    selectedKey="{login>/user/Gesch}"
+                    visible="{login>/isRegister}"
+                    class="genderComboBox"
+                    forceSelection="true"
+                >
+                    <core:Item
+                        key=""
+                        text="Cinsiyet Seçiniz"
+                    />
+                    <core:Item
+                        key="M"
+                        text="Erkek"
+                    />
+                    <core:Item
+                        key="F"
+                        text="Kadın"
+                    />
+                </Select>
 
-                <!-- Mode Switch -->
-                <Link
-                    text="{= ${login>/isRegister}
-                        ? 'Zaten hesabın var mı? Giriş Yap'
-                        : 'Hesabın yok mu? Kayıt Ol' }"
-                    press=".onSwitchMode"
-                    class="loginLink"/>
+                <HBox
+                    width="100%"
+                    justifyContent="End"
+                    class="loginButtonRow"
+                >
+                    <Button
+                        text="{= ${login>/isRegister} ? 'Kayıt Ol' : 'Giriş Yap' }"
+                        press=".onSubmit"
+                        class="loginButton"
+                    />
+                </HBox>
 
+                <HBox
+                    width="100%"
+                    justifyContent="End"
+                    class="loginLinkRow"
+                >
+                    <Link
+                        text="{= ${login>/isRegister}
+        ? 'Zaten hesabın var mı? Giriş Yap'
+        : 'Hesabın yok mu? Kayıt Ol' }"
+                        press=".onSwitchMode"
+                        class="loginLink typingLink"
+                    />
+                </HBox>
             </VBox>
-
         </VBox>
     </Page>
 </mvc:View>

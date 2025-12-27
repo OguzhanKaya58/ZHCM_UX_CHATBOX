@@ -31,7 +31,7 @@ sap.ui.define([
 			this.setModel(models.createFLPModel(), "FLP");
 
 			// set the global app model
-			this.setModel(models.requestModel(), "requestModel");
+			this.setModel(models.requestModel(), "globalRequestModel");
 
 			// create the views based on the url/hash
 			this.getRouter().initialize();

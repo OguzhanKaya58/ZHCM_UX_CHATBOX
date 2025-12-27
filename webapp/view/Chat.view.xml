@@ -1,0 +1,307 @@
+<mvc:View
+    controllerName="zhcm.ux.chatbox.controller.Chat"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:cd="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    displayBlock="true"
+    xmlns="sap.m"
+>
+    <Page
+        class="chatPage"
+        showHeader="false"
+    >
+        <f:FlexibleColumnLayout
+            id="fcl"
+            layout="TwoColumnsMidExpanded"
+            backgroundDesign="Solid"
+        >
+            <!-- Master (ilk kolon) -->
+            <f:beginColumnPages>
+                <Page
+                    title="{i18n>CHAT_TITLE}"
+                    showNavButton="true"
+                    navButtonPress=".onNavBack"
+                >
+                    <!-- Üst Toolbar (Filtreler) -->
+                    <headerContent>
+                        <Toolbar>
+                            <SearchField
+                                placeholder="{i18n>SEARCH}"
+                                search=".onFilter"
+                                width="10rem"
+                            />
+                            <Button
+                                icon="sap-icon://employee"
+                                press="onGetEmployees"
+                            />
+                            <ToolbarSpacer />
+                        </Toolbar>
+                    </headerContent>
+                    <!-- ÜST KISIM -->
+
+                    <!-- Ana FlexBox -->
+                    <FlexBox
+                        direction="Column"
+                        fitContainer="true"
+                        class="mainFlexBox"
+                    >
+                        <!-- LISTE -->
+                        <FlexBox
+                            id="listWrapper"
+                            class="listWrapper2"
+                        >
+                            <List
+                                id="chatList"
+                                class="taskListCustom"
+                                items="{ path: 'chatModel>/ConversationList',events: {
+                                dataRequested: '.onDataRequested',
+                                dataReceived: '.onDataReceived'
+                            } }"
+                                mode="SingleSelectMaster"
+                                itemPress=".onSelect"
+                            >
+                                <ObjectListItem
+                                    class="compactObjectListItem"
+                                    icon="sap-icon://employee"
+                                    title="{chatModel>User1}"
+                                    type="Active"
+                                >
+                                    <firstStatus>
+                                        <ObjectStatus
+                                            text="{= ${chatModel>IsActive} ? 'Aktif' : 'Offline' }"
+                                            state="{= ${chatModel>IsActive} ? 'Success' : 'Error' }"
+                                        />
+                                    </firstStatus>
+                                </ObjectListItem>
+                            </List>
+                        </FlexBox>
+                    </FlexBox>
+                </Page>
+            </f:beginColumnPages>
+
+            <!-- Detail (ikinci kolon) -->
+            <f:midColumnPages>
+                <!-- Boş detail page -->
+                <Page
+                    id="emptyDetailPage"
+                    class="emptyDetailPage"
+                >
+                    <customHeader>
+                        <Toolbar>
+                            <Button
+                                icon="sap-icon://slim-arrow-left"
+                                press=".onToggleMaster"
+                                tooltip="{i18n>MENU_OPEN_CLOSE}"
+                            />
+                            <ToolbarSpacer />
+                            <Button
+                                icon="sap-icon://decline"
+                                type="Reject"
+                                press="onNavBack"
+                            />
+                        </Toolbar>
+                    </customHeader>
+                    <VBox
+                        class="emptyContent"
+                        justifyContent="Center"
+                        alignItems="Center"
+                    >
+                        <core:Icon
+                            src="sap-icon://employee"
+                            class="emptyIcon"
+                        />
+                        <Title
+                            text="{i18n>WELCOME}"
+                            level="H2"
+                            class="emptyTitle"
+                        />
+                        <Text
+                            text="{i18n>PLEASE_SELECT_A_CHAT}"
+                            class="emptySubtitle"
+                        />
+                    </VBox>
+                </Page>
+                <Page id="detailPage">
+                    <customHeader>
+                        <OverflowToolbar>
+                            <Button
+                                icon="sap-icon://slim-arrow-left"
+                                press=".onToggleMaster"
+                                tooltip="{i18n>MENU_OPEN_CLOSE}"
+                            />
+                            <ToolbarSpacer />
+                            <Title
+                                text=""
+                                level="H1"
+                            />
+                            <ToolbarSpacer />
+                            <Button
+                                icon="sap-icon://decline"
+                                type="Reject"
+                                press="onNavBack"
+                            />
+                        </OverflowToolbar>
+                    </customHeader>
+
+                    <!-- ===== ROOT CONTAINER ===== -->
+                    <VBox
+                        class="customVBox"
+                        fitContainer="true"
+                    >
+                        <!-- ===== CHAT HEADER ===== -->
+                        <HBox
+                            class="chatHeader"
+                            alignItems="Center"
+                            justifyContent="SpaceBetween"
+                        >
+                            <HBox alignItems="Center">
+                                <f:Avatar
+                                    src="sap-icon://discussion"
+                                    class="chatHeaderAvatar"
+                                />
+                                <VBox>
+                                    <Text
+                                        text="{chatModel>/Usrtx}"
+                                        class="chatHeaderTitle"
+                                    />
+                                    <Text
+                                        text=""
+                                        class="chatHeaderSub"
+                                    />
+                                </VBox>
+                            </HBox>
+                        </HBox>
+
+                        <!-- ===== MESSAGE LIST (TÜM BOŞLUĞU DOLDURUR) ===== -->
+                        <FlexBox class="listWrapper">
+                            <ScrollContainer
+                                id="scrollContId"
+                                height="100%"
+                                vertical="true"
+                                focusable="false"
+                            >
+                                <List
+                                    id="messageList"
+                                    items="{chatModel>/MessagesList}"
+                                    showSeparators="None"
+                                    class="chatList"
+                                >
+                                    <layoutData>
+                                        <FlexItemData growFactor="3" />
+                                    </layoutData>
+
+                                    <CustomListItem>
+                                        <VBox class="chatItem">
+                                            <!-- Sender + Time -->
+                                            <HBox
+                                                visible="{= ${chatModel>Snder} !== ${chatModel>/Me} }"
+                                            >
+                                                <Text
+                                                    text="{chatModel>senderName}"
+                                                    class="chatSender"
+                                                />
+                                            </HBox>
+
+                                            <!-- Message Row -->
+                                            <HBox
+                                                alignItems="End"
+                                                justifyContent="{= ${chatModel>Snder} === ${chatModel>/Me} ? 'End' : 'Start' }"
+                                            >
+                                                <!-- Avatar Left -->
+                                                <f:Avatar
+                                                    visible="{= ${chatModel>Snder} !== ${chatModel>/Me} }"
+                                                    src="sap-icon://employee"
+                                                    class="chatAvatar"
+                                                />
+
+                                                <!-- Bubble ME -->
+                                                <VBox
+                                                    class="chatBubble chatBubbleMe"
+                                                    visible="{= ${chatModel>Snder} === ${chatModel>/Me} }"
+                                                >
+                                                    <Text
+                                                        text="{chatModel>Messg}"
+                                                        class="textColor"
+                                                    />
+                                                    <Text
+                                                        text="{
+                                                    parts: [
+                                                        { path: 'chatModel>Crdat', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd.MM.yyyy' } },
+                                                        { path: 'chatModel>Crtim', type: 'sap.ui.model.odata.type.Time', formatOptions: { pattern:'HH:mm'} }
+                                                    ],
+                                                    formatter: '.formatter.concatDateTime'
+                                                }"
+                                                        class="chatTime2"
+                                                    />
+                                                </VBox>
+
+                                                <!-- Bubble OTHER -->
+                                                <VBox
+                                                    class="chatBubble chatBubbleOther"
+                                                    visible="{= ${chatModel>Snder} !== ${chatModel>/Me} }"
+                                                >
+                                                    <Text
+                                                        text="{chatModel>Messg}"
+                                                    />
+                                                    <Text
+                                                        text="{
+                                                    parts: [
+                                                        { path: 'chatModel>Crdat', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd.MM.yyyy' } },
+                                                        { path: 'chatModel>Crtim', type: 'sap.ui.model.type.Time', formatOptions: { source: { pattern: 'HHmmss' }, pattern: 'HH:mm' } }
+                                                    ],
+                                                    formatter: '.formatter.concatDateTime'
+                                                }"
+                                                        class="chatTime"
+                                                    />
+                                                </VBox>
+
+                                                <!-- Avatar Right -->
+                                                <f:Avatar
+                                                    visible="{= ${chatModel>Snder} === ${chatModel>/Me} }"
+                                                    src="sap-icon://employee"
+                                                    class="chatAvatar"
+                                                />
+                                            </HBox>
+                                        </VBox>
+                                    </CustomListItem>
+                                </List>
+                            </ScrollContainer>
+                        </FlexBox>
+
+                        <!-- ===== INPUT BAR (HER ZAMAN EN ALTA SABİT) ===== -->
+                        <HBox
+                            alignItems="Start"
+                            class="titleRow"
+                        >
+                            <TextArea
+                                id="titleArea"
+                                width="100%"
+                                rows="2"
+                                value="{chatModel>/message}"
+                                valueLiveUpdate="true"
+                                liveChange=".onLiveWrite"
+                                placeholder="Mesaj.."
+                                visible="{path:'gridModel>type', formatter: '.formatter.getVisibleInfo'}"
+                                class="surveyInput"
+                            >
+                                <layoutData>
+                                    <FlexItemData
+                                        growFactor="1"
+                                        baseSize="0px"
+                                    />
+                                </layoutData>
+                            </TextArea>
+                            <Button
+                                text="😊"
+                                type="Transparent"
+                                press=".onSendMessages"
+                                class="emojiBtnTitle"
+                            />
+                        </HBox>
+                    </VBox>
+                </Page>
+            </f:midColumnPages>
+        </f:FlexibleColumnLayout>
+    </Page>
+</mvc:View>
